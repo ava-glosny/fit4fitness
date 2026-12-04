@@ -1,50 +1,97 @@
-# Welcome to your Expo app 👋
+<p align="center">
+  <img src="assets/images/icon.png" alt="Fit4Fitness app icon" width="110">
+</p>
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+<h1 align="center">Fit4Fitness</h1>
 
-## Get started
+<p align="center"><b>Learn why you train. Reach your goals.</b></p>
 
-1. Install dependencies
+<p align="center">
+  <a href="https://apps.apple.com/us/app/fit4fitness/id6758915390">Download on the App Store</a>
+</p>
 
-   ```bash
-   npm install
-   ```
+---
 
-2. Start the app
+Fit4Fitness is a fitness app that teaches you *why* you train, not just *what* you did. It combines workout tracking, nutrition, and progress analytics with short lessons and games, so users understand the reasoning behind every exercise.
 
-   ```bash
-   npx expo start
-   ```
+I designed, built, and published it to the App Store by myself, writing about 26,000 lines of TypeScript.
 
-In the output, you'll find options to open the app in a
+## Features
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+**Workouts**
+- Strength, hypertrophy, power, and cardio training
+- Custom workout builder with supersets and dropsets
+- Guided workout mode with timers, haptic feedback, and audio cues
+- Exercise library with instructions and interactive muscle diagrams
+- Import workouts and create custom exercises
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+**Nutrition**
+- Personalized macro targets based on your goal
+- Food database, macro breakdowns, and recipe collection
+- Water and sleep logging
 
-## Get a fresh project
+**Progress**
+- Workout history and personal records
+- Muscle-volume heat map and soreness tracker
+- Leveling system that rewards consistency
 
-When you're ready, run:
+**Learn by playing**
+- Fitness trivia with categories and difficulty levels
+- Fitness bingo and Jeopardy-style games
 
-```bash
-npm run reset-project
+**Account**
+- Sign up and log in, with data synced across devices
+- Onboarding that sets goals and profile details
+- lb/kg unit toggle and light/dark themes
+
+## Tech stack
+
+| Area | Tools |
+| --- | --- |
+| Language | TypeScript |
+| Framework | React Native, Expo |
+| Navigation | Expo Router (file-based routing) |
+| Backend | Supabase: authentication and PostgreSQL database |
+| Local storage | AsyncStorage |
+| Graphics and animation | react-native-svg, react-native-body-highlighter, Reanimated |
+| Device features | Expo Haptics, Expo Audio, Image Picker |
+| Builds and release | Expo Application Services (EAS) |
+
+## How it works
+
+- **Data:** workouts, workout sessions, nutrition logs, and saved recipes are stored in Supabase PostgreSQL tables. The SQL table definitions are in the project root.
+- **Security:** every table uses Row Level Security, so each user can read and write only their own data (see `supabase/migrations`). The Supabase anon key in the app is public by design.
+- **Sessions:** logins are saved on the device with AsyncStorage, so users stay signed in between launches.
+- **Local caching:** user data and settings are also cached on the device with AsyncStorage, so screens load quickly.
+
+## Project structure
+
+```
+app/
+  (tabs)/        Main tab screens
+  auth/          Sign in and sign up
+  onboarding/    Goal and profile setup
+  games/         Trivia, bingo, and Jeopardy
+  components/    Workout builder, executor, muscle diagrams, macro wheel, and more
+  lib/           Data stores, Supabase client, exercise and food data
+components/      Shared UI components
+hooks/           Theme and color-scheme hooks
+supabase/        Database migrations and security policies
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Run it locally
 
-## Learn more
+You need Node.js and the Expo CLI.
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npm install
+npx expo start
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Then press `i` to open the iOS simulator, or scan the QR code with the Expo Go app.
 
-## Join the community
+## Author
 
-Join our community of developers creating universal apps.
+Built by **Ava Glosny**, Computer Science student at Florida Polytechnic University.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+[Portfolio](https://ava-glosny.github.io) · [LinkedIn](https://www.linkedin.com/in/ava-glosny-3617a7298/) · [GitHub](https://github.com/ava-glosny)
